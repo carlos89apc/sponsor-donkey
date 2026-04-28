@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+
+<div class="container">
+    <h2>Registar Utilizador</h2>
+
+    <form method="POST">
+        <label>Nome</label>
+        <input type="text" name="nome" placeholder="Ex: João Silva" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="exemplo@gmail.com" required>
+
+        <label>Password</label>
+        <input type="password" name="password">
+
+        <label>Perfil</label>
+        <select name="perfil">
+            <option value="produtor">Produtor</option>
+            <option value="patrocinador">Patrocinador</option>
+        </select>
+
+        <button type="submit">Criar conta</button>
+    </form>
+</div>
+
+{% endblock %}

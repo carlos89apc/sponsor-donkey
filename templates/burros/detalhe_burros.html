@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+</style>
+
+{% if burro %}
+<div class="detail-card">
+    <div class="detail-icon">🫏</div>
+
+    <h2>{{ burro.nome }}</h2>
+
+    <div class="info">
+        <p><strong>Idade:</strong> {{ burro.idade }} anos</p>
+        <p><strong>Descrição:</strong> {{ burro.descricao }}</p>
+        <p><strong>Produtor:</strong> {{ burro.produtor_nome }}</p>
+    </div>
+
+    <div class="activities-section">
+        <h3>Atividades recentes</h3>
+
+        {% if atividades %}
+        {% for atividade in atividades %}
+        <div class="activity-card">
+            <div class="activity-header">
+                <span class="activity-icon">📝</span>
+                <p>{{ atividade.texto }}</p>
+            </div>
+
+            {% if atividade.imagem %}
+            <img src="{{ atividade.imagem }}" alt="Imagem da atividade" class="activity-image">
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="empty-message">Ainda não existem atividades registadas para este burro.</p>
+        {% endif %}
+    </div>
+
+    <div class="actions">
+        <a href="/donkeys" class="btn btn-secondary">Voltar</a>
+
+        {% if usuario and usuario.perfil == "produtor" and usuario.id == burro.produtor_id %}
+        <a href="/posts/new/{{ burro.id }}" class="btn btn-primary">Criar atividade</a>
+        {% endif %}
+    </div>
+</div>
+
+{% else %}
+<div class="detail-card">
+    <h2>Burro não encontrado</h2>
+
+    <div class="actions">
+        <a href="/donkeys" class="btn btn-secondary">Voltar</a>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="form-container">
+    <h2>Registar Burro</h2>
+
+    {% if usuario %}
+    <p>Produtor: <strong>{{ usuario.nome }}</strong></p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Nome do burro</label>
+        <input type="text" name="nome" placeholder="Ex: Estrela" required>
+
+        <label>Idade</label>
+        <input type="number" name="idade" placeholder="Ex: 5" required>
+
+        <label>Descrição</label>
+        <textarea name="descricao" rows="4" placeholder="Descreva o burro..." required></textarea>
+
+        <button type="submit">Guardar Burro</button>
+    </form>
+</div>
+
+{% endblock %}

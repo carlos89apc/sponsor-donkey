@@ -1,0 +1,12 @@
+runtime: python311
+
+# inicia a aplicação com gunicorn na porta do GCP
+# app:app → app.py e variável Flask
+entrypoint: gunicorn -b :$PORT app:app
+
+handlers:
+  - url: /static
+    static_dir: static #ficheiros estáticos (css, imagens)
+
+  - url: /.*
+    script: auto # envia todas as outras rotas para o Flask

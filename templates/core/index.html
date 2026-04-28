@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="home-wrapper">
+    <div class="hero-card">
+        <p>Apoie produtores locais e ajude a preservar o Burro de Miranda através de uma plataforma digital simples e
+            solidária.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Burro_de_miranda.jpg" class="hero-image">
+        {% if usuario %}
+
+        <div class="actions">
+            <a href="/dashboard" class="action-card">
+                <span>📊</span>
+                <strong>Ir para o Painel</strong>
+                <small>Aceder às funcionalidades do seu perfil.</small>
+            </a>
+
+            <a href="/donkeys" class="action-card">
+                <span>🫏</span>
+                <strong>Ver Burros</strong>
+                <small>Consultar burros e atividades registadas.</small>
+            </a>
+        </div>
+
+        {% else %}
+
+
+
+        <div class="actions">
+            <a href="/users/new" class="action-card">
+                <span>📝</span>
+                <strong>Registar</strong>
+                <small>Criar perfil de produtor ou patrocinador.</small>
+            </a>
+
+            <a href="/login" class="action-card">
+                <span>👤</span>
+                <strong>Entrar</strong>
+                <small>Aceder como utilizador registado.</small>
+            </a>
+
+            <a href="/donkeys" class="action-card">
+                <span>👁️</span>
+                <strong>Visitante</strong>
+                <small>Ver burros e atividades públicas.</small>
+            </a>
+        </div>
+
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

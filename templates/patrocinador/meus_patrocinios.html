@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="page-container">
+    <div class="page-header">
+        <h2>Meus Patrocínios</h2>
+        <a href="/dashboard" class="btn">Voltar</a>
+    </div>
+
+    {% if burros %}
+    <div class="grid">
+        {% for burro in burros %}
+        <div class="card">
+            <div class="card-icon">❤️🫏</div>
+            <h3>{{ burro.nome }}</h3>
+            <p>{{ burro.descricao }}</p>
+
+            <div class="card-actions">
+                <a href="/donkey/{{ burro.id }}" class="btn">Ver atividades</a>
+                <a href="/noticias/{{ burro.id }}" class="btn btn-news">Gerar notícias</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">
+        <h3>Ainda não tem burros patrocinados.</h3>
+        <p>Explore os burros disponíveis e escolha um para patrocinar.</p>
+        <a href="/donkeys" class="btn">Ver burros disponíveis</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

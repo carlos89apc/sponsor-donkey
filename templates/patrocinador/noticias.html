@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div
+    style="max-width:700px; margin:50px auto; background:white; padding:40px; border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+    <h2>Notícias do Patrocinador</h2>
+
+    {% if burro %}
+    <p>Olá <strong>{{ usuario.nome }}</strong>,</p>
+
+    <p>
+        Estas são as atividades recentes do burro
+        <strong>{{ burro.nome }}</strong>:
+    </p>
+
+
+
+    {% if atividades %}
+    <ul>
+        {% for atividade in atividades %}
+        <li>{{ atividade.texto }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Ainda não existem atividades recentes para este burro.</p>
+    {% endif %}
+
+    <p>Obrigado pelo seu apoio!</p>
+
+    <form method="POST" action="/enviar_noticia/{{ burro.id }}">
+        <button class="btn-send">
+            📩 Enviar notícia
+        </button>
+    </form>
+
+    <div style="margin-top: 20px;">
+        <a href="/sponsorships" class="btn-voltar">
+            Voltar aos meus patrocínios
+        </a>
+    </div>
+    {% else %}
+    <p>Burro não encontrado.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

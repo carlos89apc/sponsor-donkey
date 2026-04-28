@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="dashboard">
+    <h2>Dashboard do Produtor</h2>
+
+    {% if usuario %}
+    <p>Bem-vindo, <strong>{{ usuario.nome }}</strong>.</p>
+    {% endif %}
+
+    <p>Gerencie os seus burros e publique atividades recentes para os patrocinadores.</p>
+
+    <div class="cards">
+        <a href="/donkeys/new" class="card">
+            <span>🫏</span>
+            <strong>Registar Burro</strong>
+            <small>Adicionar um novo burro à plataforma.</small>
+        </a>
+
+        <a href="/donkeys" class="card">
+            <span>📋</span>
+            <strong>Ver Burros</strong>
+            <small>Consultar os burros registados.</small>
+        </a>
+
+
+    </div>
+</div>
+
+{% endblock %}

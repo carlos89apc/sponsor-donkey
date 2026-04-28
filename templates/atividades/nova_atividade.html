@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="activity-container">
+    <h2>Atividade</h2>
+
+    <div class="donkey-name">
+        Burro: <strong>{{ burro.nome }}</strong>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Descrição da atividade</label>
+        <textarea name="texto" rows="5" placeholder="Ex: Hoje passou o dia a correr no campo..." required></textarea>
+
+        <label>Imagem (opcional)</label>
+        <input type="file" name="imagen" accept="image/*">
+
+        <button type="submit" class="btn-save">Guardar Atividade</button>
+    </form>
+
+    <a href="/donkey/{{ burro.id }}" class="back-link">Voltar ao detalhe do burro</a>
+</div>
+
+{% endblock %}

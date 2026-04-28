@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+</style>
+
+<div class="page-header">
+    <h2>Burros disponíveis</h2>
+
+    {% if usuario %}
+    <a href="/dashboard" class="btn-detail">Voltar</a>
+    {% else %}
+    <a href="/" class="btn-detail">Voltar</a>
+    {% endif %}
+</div>
+
+{% if burros %}
+<div class="donkey-grid">
+    {% for burro in burros %}
+    <div class="donkey-card">
+        <div class="donkey-icon">🫏</div>
+        <h3>{{ burro.nome }}</h3>
+        <p>{{ burro.descricao }}</p>
+
+        <div class="card-actions">
+
+            <a href="/donkey/{{ burro.id }}" class="btn-detail">
+                Ver detalhe
+            </a>
+
+            {% if usuario and usuario.perfil == "patrocinador" %}
+            <form action="/sponsor/{{ burro.id }}" method="POST">
+                <button type="submit" class="btn-sponsor">
+                    ❤️ Patrocinar
+                </button>
+            </form>
+            {% endif %}
+
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+    <h3>Ainda não existem burros registados.</h3>
+    <p>Entre como produtor para registar o primeiro burro.</p>
+</div>
+{% endif %}
+
+{% endblock %}

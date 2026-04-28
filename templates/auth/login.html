@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="login-container">
+    <h2>Entrar como Utilizador</h2>
+
+    {% if erro %}
+    <div class="error">{{ erro }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="exemplo@email.com" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Digite a sua password" required>
+
+        <button type="submit" class="btn-login">Entrar</button>
+    </form>
+
+    <p style="margin-top:15px;">
+        Ainda não tem conta?
+        <a href="/users/new" class="btn-register-inline">Registar</a>
+    </p>
+</div>
+
+{% endblock %}

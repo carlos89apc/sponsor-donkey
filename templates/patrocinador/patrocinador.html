@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+
+<div class="dashboard">
+    <h2>Painel do Patrocinador</h2>
+
+    {% if usuario %}
+    <p>Bem-vindo, <strong>{{ usuario.nome }}</strong>.</p>
+    {% endif %}
+
+    <p>Explore burros disponíveis, acompanhe atividades recentes e gere notícias dos burros patrocinados.</p>
+
+    <div class="cards">
+        <a href="/donkeys" class="card">
+            <span>🫏</span>
+            <strong>Ver Burros</strong>
+            <small>Consultar burros disponíveis para patrocinar.</small>
+        </a>
+
+        <a href="/sponsorships" class="card">
+            <span>❤️</span>
+            <strong>Meus Patrocínios</strong>
+            <small>Acompanhar os burros que está a patrocinar.</small>
+        </a>
+
+
+    </div>
+</div>
+
+{% endblock %}

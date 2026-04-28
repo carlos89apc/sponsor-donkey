@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Lista de Utilizadores</h2>
+
+{% if utilizadores %}
+{% for utilizador in utilizadores %}
+<div>
+    <h3>{{ utilizador.nome }}</h3>
+    <p><strong>Email:</strong> {{ utilizador.email }}</p>
+    <p><strong>Perfil:</strong> {{ utilizador.perfil }}</p>
+</div>
+<hr>
+{% endfor %}
+{% else %}
+<p>Ainda não existem utilizadores registados.</p>
+{% endif %}
+
+{% endblock %}
